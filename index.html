@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <title>Ilm Olami</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🌈 <b>Ilm Olami</b></div>
+    <button id="homeBtn" type="button" class="ghost">⌂</button>
+  </header>
+
+  <main id="app">
+    <section id="welcome" class="screen">
+      <div class="hero">🚀</div>
+      <h1>O‘rganamiz, o‘ynaymiz, ulg‘ayamiz!</h1>
+      <p>Kim bilim oladi? Profilingizni tanlang yoki yangi profil yarating.</p>
+      <div id="profiles" class="profiles"></div>
+      <button id="addProfile" type="button" class="primary">＋ Yangi profil</button>
+    </section>
+
+    <section id="dashboard" class="screen hidden">
+      <div class="child-card">
+        <div id="childAvatar" class="avatar">🦊</div>
+        <div>
+          <small>Xush kelibsan!</small>
+          <h2 id="childName">Do‘stim</h2>
+          <p>Bugun yangi bilimlarni kashf qilamiz.</p>
+        </div>
+        <div id="starCount" class="stars">⭐ 0</div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <b>Bugungi yutuqlar</b>
+          <span id="dailyCount">0/15</span>
+        </div>
+        <div class="bar"><div id="progressFill" class="fill"></div></div>
+        <small id="dailyLabel">Bugungi 15 ta mashq</small>
+      </div>
+
+      <div class="actions">
+        <button id="dailyStart" type="button" class="primary">▶ Bugungi mashqlarni boshlash</button>
+        <button id="reviewStart" type="button" class="secondary">↻ Oldingi mashqlarni takrorlash</button>
+      </div>
+      <p id="voiceNote" class="note">Ko‘rsatmalar matn yoki maxsus audio ko‘rinishida beriladi.</p>
+
+      <h3>Bilim olami</h3>
+      <div class="grid">
+        <button class="category" data-category="letters">🔤 <b>Harflar</b><small>Alifbo bilan tanishamiz</small></button>
+        <button class="category" data-category="math">🔢 <b>Matematika</b><small>Sanashni o‘rganamiz</small></button>
+        <button class="category" data-category="islam">🌙 <b>Islom odobi</b><small>Yaxshi odatlarni bilamiz</small></button>
+        <button class="category" data-category="art">🎨 <b>Ijod</b><small>Ranglar va shakllar</small></button>
+        <button class="category" data-category="world">🌍 <b>Atrof olam</b><small>Tabiat va hayvonlar</small></button>
+        <button class="category" data-category="memory">🧩 <b>Xotira</b><small>Diqqat va ketma-ketlik</small></button>
+      </div>
+
+      <h3>🌟 Payg‘ambarlar tarixi</h3>
+      <div class="grid-2">
+        <button id="prophetsBtn" type="button" class="card-btn">📖 <b>25 payg‘ambar</b><small>Qissaga mos rasmni tanla</small></button>
+        <button id="muhammadBtn" type="button" class="card-btn">🕌 <b>Payg‘ambarimiz ﷺ</b><small>Hayoti va mo‘jizalari</small></button>
+      </div>
+
+      <h3>🌙 Islom ruknlari va namozlar</h3>
+      <div class="grid-3">
+        <button id="faithBtn" type="button" class="card-btn">🕌 <b>Islom ruknlari</b><small>Besh rukn</small></button>
+        <button id="imanBtn" type="button" class="card-btn">🤲 <b>Imon ruknlari</b><small>Olti rukn</small></button>
+        <button id="prayerBtn" type="button" class="card-btn">🌅 <b>5 vaqt namoz</b><small>Vaqtlar</small></button>
+      </div>
+
+      <div class="actions">
+        <button id="editProfile" type="button" class="ghost">✏️ Profilni o‘zgartirish</button>
+        <button id="switchProfile" type="button" class="ghost">👥 Profilni almashtirish</button>
+      </div>
+    </section>
+
+    <section id="lesson" class="screen hidden">
+      <button id="backBtn" type="button" class="ghost">← Orqaga</button>
+      <div id="lessonEmoji" class="hero">🔤</div>
+      <div id="lessonCategory" class="badge">Mashq</div>
+      <h2 id="question">Savol</h2>
+      <p id="instruction">To‘g‘ri javobni tanla.</p>
+      <div id="answers" class="answers"></div>
+      <p id="feedback" class="feedback"></p>
+      <div class="actions">
+        <button id="listenBtn" type="button" class="secondary">🔊 Ko‘rsatmani eshitish</button>
+        <button id="nextBtn" type="button" class="primary hidden">Keyingi mashq →</button>
+      </div>
+    </section>
+
+    <section id="storyScreen" class="screen hidden">
+      <button id="storyBack" type="button" class="ghost">← Orqaga</button>
+      <h2 id="storyHeading">Payg‘ambarlar tarixi</h2>
+      <div id="storyEmoji" class="hero">📖</div>
+      <h3 id="storyQuestion">Savol</h3>
+      <p id="storyHint"></p>
+      <div id="storyAnswers" class="answers"></div>
+      <p id="storyFeedback" class="feedback"></p>
+      <button id="storyNext" type="button" class="primary hidden">Keyingi savol →</button>
+    </section>
+
+    <section id="faithScreen" class="screen hidden">
+      <button id="faithBack" type="button" class="ghost">← Orqaga</button>
+      <h2 id="faithHeading">Islom ruknlari</h2>
+      <h3 id="faithTitle">O‘rganamiz</h3>
+      <p id="faithDescription"></p>
+      <div id="faithCards" class="faith-cards"></div>
+      <div id="faithQuiz" class="hidden">
+        <h3 id="faithQuestion"></h3>
+        <div id="faithAnswers" class="answers"></div>
+      </div>
+      <p id="faithFeedback" class="feedback"></p>
+      <div class="actions">
+        <button id="faithStartQuiz" type="button" class="primary">Mashqni boshlash →</button>
+        <button id="faithNext" type="button" class="secondary hidden">Keyingi savol →</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="profileDialog">
+    <form id="profileForm" method="dialog">
+      <h3 id="profileDialogTitle">Yangi profil</h3>
+      <label>Ism <input id="nameInput" type="text" required></label>
+      <label>Yosh <input id="ageInput" type="number" min="1" max="15" value="5"></label>
+      <div class="avatar-choices">
+        <button type="button" class="avatar-choice selected">🦊</button>
+        <button type="button" class="avatar-choice">🐻</button>
+        <button type="button" class="avatar-choice">🦋</button>
+        <button type="button" class="avatar-choice">🦁</button>
+      </div>
+      <label>Rasm yuklash <input id="photoInput" type="file" accept="image/*"></label>
+      <menu>
+        <button value="cancel" type="submit">Bekor</button>
+        <button id="saveProfile" value="default" type="submit">Saqlash</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <button id="openParentBtn" type="button" class="parent-fab">🔒 Ota-ona paneli</button>
+
+  <dialog id="pinDialog" class="modal-box">
+    <h3>🔒 Ota-ona paneliga kirish</h3>
+    <p>PIN-kodni kiriting (boshlang‘ich: <b>1234</b>)</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="****">
+    <p id="pinError" class="error-text"></p>
+    <div class="row-end">
+      <button id="pinCancel" type="button">Bekor</button>
+      <button id="pinSubmit" type="button" class="primary-sm">Kirish</button>
+    </div>
+  </dialog>
+
+  <dialog id="parentPanel" class="modal-box">
+    <div class="row-between">
+      <h3>⚙️ Ota-ona paneli</h3>
+      <button id="closeParentPanel" type="button">✕</button>
+    </div>
+
+    <div class="panel-box">
+      <label for="dailyCountSelect"><b>📅 Kunlik mashqlar soni (15–20):</b></label>
+      <select id="dailyCountSelect">
+        <option value="15">15 ta mashq</option>
+        <option value="16">16 ta mashq</option>
+        <option value="17">17 ta mashq</option>
+        <option value="18">18 ta mashq</option>
+        <option value="19">19 ta mashq</option>
+        <option value="20">20 ta mashq</option>
+      </select>
+    </div>
+
+    <div class="panel-box">
+      <label for="worldThemeSelect"><b>🌍 3D multfilm olami (payg‘ambarlar tasvirisiz):</b></label>
+      <select id="worldThemeSelect">
+        <option value="auto">Avtomatik (Sora / Yusuf / Zahro)</option>
+        <option value="sora-meadow">🌸 Sora olami (gulzor va yorug‘ o‘tloq)</option>
+        <option value="yusuf-oasis">🌴 Yusuf olami (voha va sarguzasht)</option>
+        <option value="zahro-garden">🦋 Zahro olami (sehrli bog‘)</option>
+      </select>
+    </div>
+
+    <div class="panel-box">
+      <b>🎙 O‘zbekcha ovoz (joriy savol uchun)</b>
+      <p id="audioTargetText">Hozirgi savol tanlanmagan.</p>
+      <div class="row-wrap">
+        <label class="btn-chip">📁 MP3/WAV yuklash<input id="audioFileInput" type="file" accept="audio/*" hidden></label>
+        <button id="recordAudioBtn" type="button" class="btn-chip danger">● 5s yozish</button>
+        <button id="testAudioBtn" type="button" class="btn-chip outline">▶ Eshitish</button>
+      </div>
+      <p id="audioStatus" class="muted-text"></p>
+    </div>
+
+    <div class="panel-box">
+      <b>💾 Zaxira nusxa (JSON)</b>
+      <div class="row-wrap">
+        <button id="exportBackupBtn" type="button" class="btn-chip">⬇ Backup</button>
+        <label class="btn-chip outline">⬆ Restore<input id="importBackupInput" type="file" accept="application/json" hidden></label>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <label for="newPinInput"><b>🔑 Yangi PIN-kod:</b></label>
+      <div class="row-wrap">
+        <input id="newPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="4-6 raqam">
+        <button id="saveParentBtn" type="button" class="primary-sm">Saqlash</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
